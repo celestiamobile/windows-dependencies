@@ -30,10 +30,13 @@ jobs:
       matrix:
         arch: [x64, arm64]
       fail-fast: false
+    defaults:
+      run:
+        shell: pwsh
     
     steps:
     - name: Checkout vcpkg
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         repository: celestiamobile/vcpkg
         ref: celestia
@@ -58,7 +61,7 @@ jobs:
 
     - name: Upload Artifacts
       if: env.VERSION != ''
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: windows-${{ matrix.arch }}
         path: vcpkg/celestia-windows-${{ matrix.arch }}-dependencies.${{ env.VERSION }}.nupkg
@@ -71,13 +74,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Download x64 Artifact
-      uses: actions/download-artifact@v4
+      uses: actions/download-artifact@v8
       with:
         name: windows-x64
         path: ./artifacts/
 
     - name: Download ARM64 Artifact
-      uses: actions/download-artifact@v4
+      uses: actions/download-artifact@v8
       with:
         name: windows-arm64
         path: ./artifacts/
